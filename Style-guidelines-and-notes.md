@@ -8,7 +8,7 @@ Method keyword arguments (kwargs):
 * maxit = maximum number of iterations
 * neigs = number of wanted eigenvalues 
 * tol = tolerance for termination criteria
-* errmeasure :: Function returing 
+* errmeasure :: Function of (lambda,v) returning real value e.g. residual norm 
 * displaylevel  (displaylevel=0 should print nothing. Use e.g. @ifd(println("ASD"))  )
 * linsolvecreator :: Function
 * v=eigenvector approximation  (or starting vector)
