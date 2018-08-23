@@ -1,0 +1,16 @@
+### Revise
+Revise is used to not have to restart Julia every time code changes are made. To install Revise, hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
+```
+(v0.7) pkg> add Revise
+```
+Then add the following to `~/.julia/config/startup.jl` (which you may have to create if it doesn't exist already) to enable Revise on startup, and restart Julia:
+```
+try
+    @eval using Revise
+    # Turn on Revise's automatic-evaluation behavior
+    Revise.async_steal_repl_backend()
+catch err
+    @warn "Could not load Revise."
+end
+```
+For more details, [read about Revise here](https://timholy.github.io/Revise.jl/stable/).
