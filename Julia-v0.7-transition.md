@@ -32,4 +32,4 @@ Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in 
 
 (NonlinearEigenproblems) pkg> add NAME-OF-PACKAGE
 ```
-This will update the files `Manifest.toml` and `Project.toml`.
+This will update the file `Project.toml`, and may also update `Manifest.toml`.
