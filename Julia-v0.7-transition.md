@@ -18,7 +18,7 @@ For more details, [read about Revise here](https://timholy.github.io/Revise.jl/s
 ### Setting up the project
 Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
-(v0.7) pkg> activate .
+(v0.7) pkg> dev .
 ```
 Hit backspace to return to the REPL, then type:
 ```
