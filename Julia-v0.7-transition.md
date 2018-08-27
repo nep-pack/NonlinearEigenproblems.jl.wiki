@@ -16,11 +16,11 @@ end
 For more details, [read about Revise here](https://timholy.github.io/Revise.jl/stable/).
 
 ### Setting up the project
-Start/navigate Julia to the NonlinearEigenproblems directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
+Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
 (v0.7) pkg> activate .
 ```
-Type backspace to return to the REPL, then type:
+Hit backspace to return to the REPL, then type:
 ```
 julia> using NonlinearEigenproblems
 ```
