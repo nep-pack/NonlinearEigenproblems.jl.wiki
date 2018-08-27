@@ -24,3 +24,12 @@ Hit backspace to return to the REPL, then type:
 ```
 julia> using NonlinearEigenproblems
 ```
+
+### Add new dependency
+Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
+```
+(v0.7) pkg> activate .
+
+(NonlinearEigenproblems) pkg> add NAME-OF-PACKAGE
+```
+This will update the files `Manifest.toml` and `Project.toml`.
