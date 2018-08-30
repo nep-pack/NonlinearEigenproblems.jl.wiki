@@ -18,7 +18,7 @@ For more details, [read about Revise here](https://timholy.github.io/Revise.jl/s
 ### Setting up the project
 Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
-(v0.7) pkg> dev .
+(v0.7) pkg> activate .
 ```
 Hit backspace to return to the REPL, then type:
 ```
@@ -33,3 +33,9 @@ Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in 
 (NonlinearEigenproblems) pkg> add NAME-OF-PACKAGE
 ```
 This will update the file `Project.toml`, and may also update `Manifest.toml`.
+
+### Running all unit tests from command line
+Go to the `NonlinearEigenproblems` directory. Then run:
+```
+julia --check-bounds=yes --color=yes -e 'using Pkg; Pkg.activate("."); Pkg.test()'
+```
