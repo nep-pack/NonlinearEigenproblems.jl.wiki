@@ -24,6 +24,19 @@ Hit backspace to return to the REPL, then type:
 ```
 julia> using NonlinearEigenproblems
 ```
+### Fixing `ArgumentError: Package...`
+The error 
+```
+ERROR: LoadError: ArgumentError: Package Arpack [7d9fca2a-8960-54d3-9f78-7d1dccf2cb97] is required but does not seem to be installed:                                                     
+ - Run `Pkg.instantiate()` to install all recorded dependencies.
+...
+```
+Run this command
+```
+julia> Pkg.update("Arpack")
+```
+(I know it's deprecated, so maybe there is an better way.)
+
 
 ### Add new dependency
 Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
