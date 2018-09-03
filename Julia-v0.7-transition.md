@@ -52,3 +52,26 @@ Go to the `NonlinearEigenproblems` directory. Then run:
 ```
 julia --check-bounds=yes --color=yes -e 'using Pkg; Pkg.activate("."); Pkg.test()'
 ```
+
+### General notes
+* Whenever you see deprecation warnings -- fix them. Also, do not introduce new deprecation warnings. Sooner or later, we'll upgrade to Julia 1.0, after which deprecation warnings will become errors.
+
+* There are likely errors remaining in currently untested code paths where `opnorm` is called with a vector. Assuming that the call is always performed with vectors (and not matrices), these can simply be changed to changed to `norm`.
+
+* `eye` and `speye` are deprecated. Try to use the `I` form whenever possible. Avoid using `I` as a variable name.
+
+* Be cautious about transposed matrices when used with sparse matrices. For example:
+```
+A = sprandn(100000,100000,0.000001);
+x = randn(100000,1);
+@time x'*A*x
+```
+In Julia 0.6.4, this code runs in 0.0016 seconds. In Julia 0.7, it runs in 13.4 seconds. The reason is that `x'` is no longer a `Matrix{Float64}`, but an `Adjoint{Float64,Matrix{Float64}}`. This can be fixed by materializing the adjoint matrix:
+```
+@time copy(x')*A*x
+  0.000983 seconds (10 allocations: 1.526 MiB)
+```
+
+* Try to avoid global variables, even in tests. Wrap variable declarations in tests in a `@testset` or a function. If you need a global variable for some reason, try to give it a unique name, e.g. `test_broyden_nep`.
+
+* Stack trace line numbers may be incorrect. Not sure what this is caused by, some cases might be due to inlining, others perhaps by having multiple statements on the same line? Sometimes hard to track.
