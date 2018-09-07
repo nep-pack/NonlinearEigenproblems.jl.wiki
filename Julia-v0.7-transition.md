@@ -75,3 +75,16 @@ In Julia 0.6.4, this code runs in 0.0016 seconds. In Julia 0.7, it runs in 13.4 
 * Try to avoid global variables, even in tests. Wrap variable declarations in tests in a `@testset` or a function. If you need a global variable for some reason, try to give it a unique name, e.g. `test_broyden_nep`.
 
 * Stack trace line numbers may be incorrect. Not sure what this is caused by, some cases might be due to inlining, others perhaps by having multiple statements on the same line? Sometimes hard to track.
+
+
+### Loading packages globally at startup
+If you want to hack around in `REPL`, and not having to load all "basic packages" manually, you could try to add this code to `~/.julia/config/startup.jl`. It takes some time to start Julia since it loads all the packages. However, depending on how you use it it might be nice to have. Or at least to have a short-command for doing it. It gives more of a MATLAB-ish feeling to is since you do not have to manually load the basics every time. 
+```
+for pkg = [:SparseArrays, :LinearAlgebra, :Random, :Plots, :IterativeSolvers]
+  try
+      @eval using ($pkg)
+  catch err
+      @warn "Could not load $pkg."
+  end
+end
+```
