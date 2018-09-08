@@ -33,7 +33,7 @@ ERROR: LoadError: ArgumentError: Package Arpack [7d9fca2a-8960-54d3-9f78-7d1dccf
 ```
 Run this command
 ```
-julia> Using Pkg
+julia> using Pkg
 julia> Pkg.update("Arpack")
 ```
 (I know it's deprecated, so maybe there is an better way.)
