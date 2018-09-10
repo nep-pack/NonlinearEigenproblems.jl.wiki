@@ -1,7 +1,7 @@
 ### Revise
 Revise is used to not have to restart Julia every time code changes are made. To install Revise, hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
-(v0.7) pkg> add Revise
+(v1.0) pkg> add Revise
 ```
 Then add the following to `~/.julia/config/startup.jl` (which you may have to create if it doesn't exist already) to enable Revise on startup, and restart Julia:
 ```
@@ -18,7 +18,7 @@ For more details, [read about Revise here](https://timholy.github.io/Revise.jl/s
 ### Setting up the project
 Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
-(v0.7) pkg> activate .
+(v1.0) pkg> activate .
 ```
 Hit backspace to return to the REPL, then type:
 ```
@@ -42,7 +42,7 @@ julia> Pkg.update("Arpack")
 ### Add new dependency
 Start/navigate Julia to the `NonlinearEigenproblems` directory. Then hit `]` in the Julia REPL to enter Pkg REPL-mode, then type:
 ```
-(v0.7) pkg> activate .
+(v1.0) pkg> activate .
 
 (NonlinearEigenproblems) pkg> add NAME-OF-PACKAGE
 ```
@@ -55,11 +55,9 @@ julia --check-bounds=yes --color=yes -e 'using Pkg; Pkg.activate("."); Pkg.test(
 ```
 
 ### General notes
-* Whenever you see deprecation warnings -- fix them. Also, do not introduce new deprecation warnings. Sooner or later, we'll upgrade to Julia 1.0, after which deprecation warnings will become errors.
-
 * There are likely errors remaining in currently untested code paths where `opnorm` is called with a vector. Assuming that the call is always performed with vectors (and not matrices), these can simply be changed to changed to `norm`.
 
-* `eye` and `speye` are deprecated. Try to use the `I` form whenever possible. Avoid using `I` as a variable name.
+* `eye` and `speye` are removed. Try to use the `I` form whenever possible. Avoid using `I` as a variable name.
 
 * Be cautious about transposed matrices when used with sparse matrices. For example:
 ```
