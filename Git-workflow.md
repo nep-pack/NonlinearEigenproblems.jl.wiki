@@ -4,7 +4,17 @@ The following command will create a new branch locally and switch to it. If you 
 git checkout -b my-branch
 ```
 
-Switch to another branch:
+The first time you push a new branch, you need to set the remote as upstream:
+```
+git push -u origin my-branch
+```
+
+After that, new commits can be pushed by simply:
+```
+git push
+```
+
+To switch to another branch:
 ```
 git checkout my-other-branch
 ```
@@ -20,6 +30,7 @@ git checkout master
 git pull
 git checkout my-branch
 git merge master
+git push
 ```
 
 To merge your branch into master, either use GitHub to create a pull request and merge it, or merge it locally:
