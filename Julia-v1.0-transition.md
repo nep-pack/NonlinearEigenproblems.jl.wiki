@@ -79,11 +79,12 @@ In Julia 0.6.4, this code runs in 0.0016 seconds. In Julia 0.7, it runs in 13.4 
 ### Loading packages globally at startup
 If you want to hack around in `REPL`, and not having to load all "basic packages" manually, you could try to add this code to `~/.julia/config/startup.jl`. It takes some time to start Julia since it loads all the packages. However, depending on how you use it it might be nice to have. Or at least to have a short-command for doing it. It gives more of a MATLAB-ish feeling to is since you do not have to manually load the basics every time. 
 ```
-for pkg = [:SparseArrays, :LinearAlgebra, :Random, :Plots, :IterativeSolvers]
+for pkg = [:SparseArrays, :LinearAlgebra, :Random, :IterativeSolvers, :Printf, :Statistics, :InteractiveUtils] #:Plots
   try
       @eval using ($pkg)
   catch err
       @warn "Could not load $pkg."
   end
 end
+
 ```
