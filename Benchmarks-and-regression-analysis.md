@@ -53,10 +53,10 @@ git checkout master && scripts/run_benchmark.sh master.json
 git checkout my-branch && scripts/run_benchmark.sh my-branch.json
 scripts/print_benchmarks.sh master.json my-branch.json
 ```
-Let's say that this indicates that the WEP test has gotten slower. We can do a more accurate benchmark (20 seconds) of that test only to make sure that there's indeed a problem, and not just noisy data. If you are only observing differences in CPU time, you should make sure to run this in a controlled environment to minimize noise.
+Let's say that this indicates that the "Infbilanczos" test has gotten slower. We can do a more accurate benchmark (30 seconds) of that test only to make sure that there's indeed a problem, and not just noisy data. If you are only observing differences in CPU time, you should make sure to run this in a controlled environment to minimize noise.
 ```sh
-git checkout master && scripts/run_benchmark.sh master.json 20 wep
-git checkout my-branch && scripts/run_benchmark.sh my-branch.json 20 wep
+git checkout master && scripts/run_benchmark.sh master.json 30 infbil
+git checkout my-branch && scripts/run_benchmark.sh my-branch.json 30 infbil
 scripts/print_benchmarks.sh master.json my-branch.json
 ```
 If there's still a discrepancy, you might want to investigate it further. Some next steps could be:
