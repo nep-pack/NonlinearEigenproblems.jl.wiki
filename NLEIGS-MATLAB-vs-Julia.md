@@ -15,7 +15,7 @@ Each experiment was run 10 times, with minimum display level, and the fastest ru
 ### Memory measurements
 In MATLAB, memory usage was measured by summing up all the variables at the end of solver (`mem = 0; for w = whos'; mem = mem + w.bytes; end`), including the cached LU factors (in `Alu`).
 
-In Julia, 
+In Julia, `Base.summarysize(obj)` was used. 
 
 ### Results
 Number of iterations required for convergence may vary a bit due to different start vectors and tiny rounding errors that build up over time.
