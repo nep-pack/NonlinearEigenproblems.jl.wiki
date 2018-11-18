@@ -18,7 +18,7 @@ In MATLAB, memory usage was measured by summing up all the variables at the end 
 In Julia, `Base.summarysize(obj)` was used. 
 
 ### Results
-Number of iterations required for convergence may vary a bit due to different start vectors and tiny rounding errors that build up over time. Columns 2-5 refer to the MATLAB version, and columns 6-9 refer to the Julia version.
+Number of iterations required for convergence may vary a bit due to different start vectors and tiny rounding errors that build up over time. Columns 2-5 refer to the MATLAB version, and columns 6-9 refer to the Julia version. The big reduction in memory usage in Julia vs MATLAB for the Gun problem is largely due to the more efficient way that the Julia version stores the cached LU factors.
 
 |Experiment|# Iter|# Conv. λ|CPU time|Memory|# Iter|# Conv. λ|CPU time|Memory|
 |----------|:----:|:-------:|:------:|:----:|:----:|:-------:|:------:|:----:|
